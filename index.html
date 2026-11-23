@@ -33,6 +33,7 @@ img{display:block;max-width:100%}
 .scene{position:relative}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .two{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:0 clamp(18px,6vw,90px)}
+.txt{position:relative;z-index:5}
 .txt h2{font-size:clamp(28px,3.8vw,48px);line-height:1.22;font-weight:600}
 .txt p{color:var(--soft);font-size:clamp(15px,1.45vw,18px);margin-top:12px;max-width:520px}
 .frame{border-radius:30px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(43,52,70,.45);background:#fff}
@@ -63,7 +64,11 @@ img{display:block;max-width:100%}
 .dots{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .dots i{width:8px;height:8px;border-radius:9px;background:rgba(43,52,70,.14);transition:all .3s}
 .dots i.on{width:24px;background:var(--gold)}
-.deck{position:relative;width:min(80vw,340px);aspect-ratio:340/540;justify-self:center}
+.deck{position:relative;width:min(80vw,340px);aspect-ratio:340/540;justify-self:center;perspective:1400px}
+.card{cursor:pointer;transition:filter .3s}
+.card.side{filter:saturate(.85) brightness(.97)}
+.navbtn{position:absolute;top:50%;z-index:200;width:42px;height:42px;margin-top:-21px;border-radius:50%;border:0;background:rgba(255,253,248,.92);box-shadow:0 8px 20px -8px rgba(43,52,70,.45);font-size:22px;color:var(--ink);cursor:pointer}
+.navbtn.l{left:-58px}.navbtn.r{right:-58px}
 .card{position:absolute;inset:0;border-radius:26px;background:#fffdf8;box-shadow:0 24px 50px -22px rgba(43,52,70,.42);overflow:hidden;will-change:transform;backface-visibility:hidden}
 .card .pic{position:relative;width:100%;aspect-ratio:4/4.1;overflow:hidden;background:#e9e3d6}
 .card .pic img{width:100%;height:100%;object-fit:cover}
@@ -77,8 +82,27 @@ img{display:block;max-width:100%}
 
 /* 3. ตั้งค่าเองได้อิสระ */
 #custom{height:280vh;background:linear-gradient(180deg,var(--sage-bg),var(--peach-bg))}
-.editor{width:min(86vw,360px);justify-self:center;padding:18px;background:#fffdf8}
-.editor .row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--cream);margin-top:8px;font-size:14.5px;opacity:0;transform:translateY(16px) scale(.97);transition:all .5s cubic-bezier(.2,.9,.3,1.2)}
+.editWrap{position:relative;justify-self:center;display:grid;place-items:center}
+.editor{position:relative;z-index:2;width:min(86vw,360px);padding:18px;background:#fffdf8}
+.mini{position:absolute;top:50%;z-index:1;width:min(42vw,190px);aspect-ratio:.8;border-radius:22px;background:#fffdf8;box-shadow:0 22px 44px -22px rgba(43,52,70,.45);padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--gold);will-change:transform}
+.mini.l{right:calc(100% - 34px)}.mini.r{left:calc(100% - 34px)}
+.mini img{width:100%;height:60%;object-fit:cover;border-radius:14px}
+.mini b{font-family:'Prompt';font-weight:500;font-size:14px;text-align:center;line-height:1.3}
+.pinb{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.96);border:1.5px solid var(--gold);display:grid;place-items:center;font-size:18px}
+.duep{font-size:11.5px;font-family:'Prompt';border-radius:999px;padding:2px 9px;background:#e07a3f;color:#fff;white-space:nowrap}
+.duep.calm{background:rgba(43,52,70,.08);color:var(--ink)}
+.editor .head{position:relative}
+.editor .head .pinb{top:-4px;left:-4px;width:26px;height:26px;font-size:14px}
+.pins{display:flex;gap:5px}.pins span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:15px}
+.pins span.on{border:2px solid var(--gold);background:#fbf1da}
+.editor .chips span.hot{background:#e07a3f;color:#fff;border-color:#e07a3f}
+/* เพลงประกอบเว็บ */
+.music{position:fixed;right:clamp(12px,3vw,28px);bottom:clamp(12px,3vw,28px);z-index:60;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:rgba(255,253,248,.94);color:var(--ink);font-family:'Prompt';font-size:13.5px;padding:9px 15px 9px 11px;border-radius:999px;box-shadow:0 12px 28px -12px rgba(43,52,70,.5);backdrop-filter:blur(8px)}
+.music .eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.music .eq i{width:3px;height:4px;border-radius:2px;background:var(--gold)}
+.music.on .eq i{animation:eq 1s ease-in-out infinite}.music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{50%{height:16px}}
+.editor .row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--cream);margin-top:6px;font-size:14.5px;opacity:0;transform:translateY(16px) scale(.97);transition:all .5s cubic-bezier(.2,.9,.3,1.2)}
 .editor .row.in{opacity:1;transform:none}
 .editor .row .ic{width:30px;height:30px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
 .editor .row small{margin-left:auto;color:var(--soft);text-align:right}
@@ -152,7 +176,9 @@ footer a{color:var(--soft);margin:0 8px}
   .txt h2{font-size:clamp(24px,7vw,32px)}.txt p{font-size:14px;margin-top:6px}
   .now{min-height:60px;margin-top:8px}.now b{font-size:17px}.now span{font-size:13px}
   .deck{width:min(64vw,250px)}.shot,.room,.sky{height:48vh}
-  .editor{width:min(88vw,330px);padding:12px}.editor .row{padding:8px 10px;margin-top:6px;font-size:13px}
+  .editor{width:min(78vw,320px);padding:12px}.editor .row{padding:7px 10px;margin-top:5px;font-size:12.5px}
+  .mini{width:30vw;padding:6px;gap:4px}.mini b{font-size:11px}.mini.l{right:calc(100% - 13vw)}.mini.r{left:calc(100% - 13vw)}.editor .mh{display:none}.duep{font-size:9.5px;padding:1px 6px}.mini .pinb{width:26px;height:26px;font-size:14px}
+  .navbtn{display:none}.music .lbl{display:none}.music{padding:10px}
   .list{display:none}
   #points .stick p,#points h2{max-width:64vw}.orbit img{width:46px}
   .bua{right:4vw;bottom:20vh}.room .cat{transform:scale(.75)}
@@ -196,7 +222,7 @@ footer a{color:var(--soft);margin:0 8px}
       <div class="now"><b id="nowName"></b><span id="nowWhy"></span></div>
       <div class="dots" id="dots"></div>
     </div>
-    <div class="deck" id="deck"></div>
+    <div class="deck" id="deck"><button class="navbtn l" id="prev" aria-label="previous">‹</button><button class="navbtn r" id="next" aria-label="next">›</button></div>
   </div>
 </section>
 
@@ -207,16 +233,22 @@ footer a{color:var(--soft);margin:0 8px}
       <span class="tag" data-i="uTag"></span>
       <h2 data-i="uH"></h2>
       <p data-i="uP"></p>
-      <ul class="list"><li data-i="u1"></li><li data-i="u2"></li><li data-i="u3"></li><li data-i="u4"></li></ul>
+      <ul class="list"><li data-i="u1"></li><li data-i="u2"></li><li data-i="u5"></li><li data-i="u3"></li><li data-i="u4"></li></ul>
     </div>
+    <div class="editWrap">
+    <div class="mini l" id="miniL"><span class="pinb">📌</span><img src="img/card-focus.webp" alt=""><b data-i="mL"></b><span class="duep" data-i="mLd"></span></div>
+    <div class="mini r" id="miniR"><span class="pinb">⭐</span><img src="img/card-reset.webp" alt=""><b data-i="mR"></b><span class="duep calm" data-i="mRd"></span></div>
     <div class="editor frame" id="editor">
-      <div class="head row"><img src="img/card-wake.webp" alt=""><div><b data-i="eName"></b><div style="font-size:12.5px;color:var(--soft)" data-i="eSub"></div></div></div>
+      <div class="head row"><span class="pinb">🔥</span><img src="img/card-wake.webp" alt=""><div><b data-i="eName"></b><div style="font-size:12.5px;color:var(--soft)" data-i="eSub"></div></div></div>
       <div class="row"><span class="ic">🌬️</span><span data-i="e1"></span><small data-i="e1m"></small></div>
-      <div class="row"><span class="ic">🪥</span><span data-i="e2"></span><small data-i="e2m"></small></div>
-      <div class="row"><span class="ic">👣</span><span data-i="e3"></span><small data-i="e3m"></small></div>
+      <div class="row mh"><span class="ic">🪥</span><span data-i="e2"></span><small data-i="e2m"></small></div>
+      <div class="row mh"><span class="ic">👣</span><span data-i="e3"></span><small data-i="e3m"></small></div>
       <div class="row"><span class="ic">🎵</span><span data-i="e4"></span><small data-i="e4m"></small></div>
       <div class="row"><span class="ic">⏰</span><div class="chips"><span>06:45</span><span data-i="eDays"></span><span data-i="eAdd"></span></div></div>
-      <div class="row"><span class="ic">👨‍👩‍👧</span><span data-i="e6"></span><small data-i="e6m"></small></div>
+      <div class="row"><span class="ic">📌</span><span data-i="ePin"></span><div class="pins" style="margin-left:auto"><span>⭐</span><span class="on">🔥</span><span>❤️</span><span>📌</span><span>⚡</span></div></div>
+      <div class="row"><span class="ic">📅</span><div class="chips"><span class="hot" data-i="eDue"></span><span data-i="eR1"></span><span data-i="eR0"></span></div></div>
+      <div class="row mh"><span class="ic">👨‍👩‍👧</span><span data-i="e6"></span><small data-i="e6m"></small></div>
+    </div>
     </div>
   </div>
 </section>
@@ -302,14 +334,16 @@ footer a{color:var(--soft);margin:0 8px}
 </section>
 <footer>© 19 Steps · <a href="mailto:19stepsofficial@gmail.com">19stepsofficial@gmail.com</a> · <a href="packs/" data-i="packs"></a></footer>
 
+<button class="music" id="music" aria-label="music"><span class="eq"><i></i><i></i><i></i></span><span id="mIc">🎵</span><span class="lbl" id="mLbl"></span></button>
+<audio id="bgm" src="morning-light.mp3" loop preload="none"></audio>
 <script>
 // ข้อความ 2 ภาษา (แก้คำได้ที่นี่)
 const T={
  th:{dl:'ดาวน์โหลดเลย',h1:'ฝึกสติได้<em>ทุกที่</em><br>ทุกเวลา ทุกวัย',h1p:'เลือกหรือตั้งการ์ดชุดสติในแบบของคุณ ฝึกวันละไม่กี่นาที แล้วดูบ้านของคุณค่อย ๆ สวยขึ้นทุกวัน',start:'▶ เริ่มฝึกฟรี',seeCards:'ดูการ์ดชุดสติ',hint:'เลื่อนลงเพื่อเริ่ม ↓',
   cTag:'🃏 การ์ดชุดสติ',cH:'ชุดสติสำเร็จรูป<br>สำหรับทุกช่วงของวัน',cP:'แปรงฟัน ตื่นนอน เดินทาง ทำงาน กินข้าว ก่อนนอน ทุกการ์ดมีงานวิจัยรองรับ กดเพิ่มแล้วเริ่มได้ทันที',res:'📖 มีงานวิจัยรองรับ',add:'+ เพิ่มชุดนี้',
   uTag:'🛠️ ตั้งค่าเองได้ทั้งหมด',uH:'การ์ดชุดสติของคุณ<br>ออกแบบเองได้อิสระ',uP:'ไม่ว่าจะอยากได้ชุดสติแบบไหน ก็ตั้งเองได้ทุกอย่าง เริ่มจากการ์ดแนะนำแล้วปรับต่อ หรือสร้างใหม่ตั้งแต่ต้น',
-  u1:'เรียงขั้นตอนได้อิสระ หายใจ เดิน นั่ง โฟกัส ผ่อนคลาย',u2:'กำหนดนาที วัน และเวลาแจ้งเตือนได้หลายเวลา',u3:'ใส่เพลงประกอบแต่ละขั้น และภารกิจระหว่างทาง',u4:'เลือกรูปปกเอง แล้วแชร์ให้ครอบครัวฝึกด้วยกัน',
-  eName:'เช้าของฉัน',eSub:'ตั้งชื่อเองได้ · เลือกรูปปกเอง',e1:'หายใจปลุกพลัง',e1m:'2 นาที',e2:'แปรงฟันอย่างมีสติ',e2m:'⏱ 2 นาที',e3:'เดินรับแสงเช้า',e3m:'10 นาที',e4:'เพลงประกอบ',e4m:'เช้าสดใส ใจเบา',eDays:'จ–ศ',eAdd:'+ เพิ่มเวลา',e6:'แชร์ให้ครอบครัว',e6m:'เห็นว่าใครฝึกแล้ว',
+  u1:'เรียงขั้นตอนได้อิสระ หายใจ เดิน นั่ง โฟกัส ผ่อนคลาย',u2:'กำหนดนาที วัน และเวลาแจ้งเตือนได้หลายเวลา สำหรับทุกช่วงของวัน',u3:'ใส่เพลงประกอบแต่ละขั้น และภารกิจระหว่างทาง',u4:'เลือกรูปปกเอง แล้วแชร์ให้ครอบครัวฝึกด้วยกัน',
+  eName:'เช้าของฉัน',eSub:'ตั้งชื่อเองได้ · เลือกรูปปกเอง',e1:'หายใจปลุกพลัง',e1m:'2 นาที',e2:'แปรงฟันอย่างมีสติ',e2m:'⏱ 2 นาที',e3:'เดินรับแสงเช้า',e3m:'10 นาที',e4:'เพลงประกอบ',e4m:'เช้าสดใส ใจเบา',eDays:'จ–ศ',eAdd:'+ เพิ่มเวลา',ePin:'ปักหมุด',eDue:'📅 25 พ.ย. ประชุมใหญ่',eR1:'🔔 ก่อน 1 วัน',eR0:'🔔 ในวันนั้น',mL:'ก่อนประชุมใหญ่',mLd:'📅 25 พ.ย. · พรุ่งนี้',mR:'ก่อนสอบ',mRd:'📅 28 พ.ย. · อีก 4 วัน',u5:'ปักหมุดอีโมจิ ⭐🔥❤️ ตั้งวันสำคัญ แจ้งเตือนก่อน 1–2 วัน และกดค้างลากจัดลำดับการ์ดเองได้',mOn:'เช้าสดใส ใจเบา',mOff:'เปิดเพลง',e6:'แชร์ให้ครอบครัว',e6m:'เห็นว่าใครฝึกแล้ว',
   pH:'ฝึก 1 นาที = 1 แต้ม',pP:'ทุกนาทีที่ฝึกสติกลายเป็นแต้ม อันดับคิดจากเวลาฝึกจริงเท่านั้น ยิ่งฝึก บ้านยิ่งน่าอยู่',
   s1n:'01 · แต่งบ้าน',s1h:'แต่งบ้านในแบบของคุณ',s1p:'ใช้แต้มแลกของแต่งบ้าน บ่อปลา โคมไฟ ดอกไม้ ฉากใหม่ และตัวละครน่ารัก จัดวางได้ตามใจ',
   s2n:'02 · ปลูกผัก',s2h:'ปลูกผัก รอวันเก็บเกี่ยว',s2p:'หว่านเมล็ด รดน้ำ แล้วกลับมาฝึกเพื่อดูแปลงผักเติบโต สตรอว์เบอร์รี มะม่วง ฟักทอง และอีกมากมาย',
@@ -324,7 +358,7 @@ const T={
   cTag:'🃏 Mindful set cards',cH:'Ready-made sets<br>for every part of your day',cP:'Brushing teeth, waking up, commuting, working, eating, bedtime. Every card is backed by research. Add it and start right away.',res:'📖 Backed by research',add:'+ Add set',
   uTag:'🛠️ Fully customizable',uH:'Design your own<br>mindful set, freely',uP:'Whatever kind of set you want, you can build it yourself. Start from a suggested card and tweak it, or create one from scratch.',
   u1:'Arrange steps freely: breathe, walk, sit, focus, relax',u2:'Set minutes, days and multiple reminder times',u3:'Add music to each step and tasks along the way',u4:'Choose your own cover and share with family',
-  eName:'My morning',eSub:'Your name · your cover photo',e1:'Energizing breath',e1m:'2 min',e2:'Mindful tooth brushing',e2m:'⏱ 2 min',e3:'Walk in morning light',e3m:'10 min',e4:'Background music',e4m:'Bright Calm Morning',eDays:'Mon–Fri',eAdd:'+ Add time',e6:'Share with family',e6m:'See who practiced',
+  eName:'My morning',eSub:'Your name · your cover photo',e1:'Energizing breath',e1m:'2 min',e2:'Mindful tooth brushing',e2m:'⏱ 2 min',e3:'Walk in morning light',e3m:'10 min',e4:'Background music',e4m:'Bright Calm Morning',eDays:'Mon–Fri',eAdd:'+ Add time',ePin:'Pin',eDue:'📅 Nov 25 · Big meeting',eR1:'🔔 1 day before',eR0:'🔔 On the day',mL:'Before the big meeting',mLd:'📅 Nov 25 · Tomorrow',mR:'Before the exam',mRd:'📅 Nov 28 · In 4 days',u5:'Pin an emoji ⭐🔥❤️, set a key date with reminders 1–2 days ahead, and hold-and-drag to order your cards',mOn:'Bright Calm Morning',mOff:'Play music',e6:'Share with family',e6m:'See who practiced',
   pH:'1 minute = 1 point',pP:'Every mindful minute becomes a point. Rankings count real practice time only. The more you practice, the cozier your home.',
   s1n:'01 · DECORATE',s1h:'Decorate your home',s1p:'Trade points for koi ponds, lanterns, flowers, new scenes and lovable characters. Place them wherever you like.',
   s2n:'02 · GARDEN',s2h:'Grow your garden',s2p:'Sow seeds, water them, and come back to practice to watch them grow: strawberries, mangoes, pumpkins and more.',
@@ -345,7 +379,7 @@ const deck=$('deck'),dots=$('dots');
 IDS.forEach((id,i)=>{const c=document.createElement('div');c.className='card';
   c.innerHTML=`<div class="pic"><img src="img/card-${id}.webp" alt="" loading="lazy"><span class="time">⏰ ${TIMES[i]}</span></div><div class="body"><h3></h3><div class="steps"></div><div class="foot"><span class="res"></span><span class="add"></span></div></div>`;
   deck.appendChild(c);dots.appendChild(document.createElement('i'));});
-const cardEls=[...deck.children],dotEls=[...dots.children];
+const cardEls=[...deck.querySelectorAll('.card')],dotEls=[...dots.children];
 const ORB=['koi-pond','lantern','sunflowers','cat-siamese','dog-gold','crop-strawberry','bird-rainbow','crop-pumpkin','orchid','rainbow','pig-pink','bench'];
 const orbEls=ORB.map((f,i)=>{const im=new Image();im.src=`img/${f}.webp`;im.alt='';im.dataset.a=i/ORB.length*Math.PI*2;$('orbit').appendChild(im);return im});
 const sky=$('sky');
@@ -362,6 +396,7 @@ function setLang(l){
   cardEls.forEach((c,i)=>{const [n,s]=D.cards[i];c.querySelector('h3').textContent=n;c.querySelector('.steps').textContent=s;c.querySelector('.res').textContent=D.res;c.querySelector('.add').textContent=D.add;c.querySelector('img').alt=n;});
   D.tabs.forEach((t,i)=>$('t'+i).textContent=t);
   lastIdx=-1;lastCalm=-1;frame();
+  if(typeof mUi==='function')mUi();
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 
@@ -372,15 +407,16 @@ function frame(){
   document.querySelector('#hero .bg').style.transform=`scale(${1+h*.16}) translateY(${h*-3}%)`;
   const cp=document.querySelector('#hero .copy');cp.style.opacity=1-h*1.6;cp.style.transform=`translate(-50%,${-h*80}px)`;
 
-  // การ์ด: เด้งขึ้นทีละใบ ใบก่อนหน้าถอยลงไปซ้อนด้านหลังเล็กน้อย
-  const c=prog($('cards'))*IDS.length;
-  cardEls.forEach((el,i)=>{const t=clamp(c-i+.6),back=clamp(c-i-.4,0,9),e=1-Math.pow(1-t,3);
-    el.style.transform=`translate3d(0,${(1-e)*vh*.9-Math.min(back,2)*14}px,0) scale(${1-Math.min(back,2)*.045}) rotate(${(1-e)*4*(i%2?1:-1)}deg)`;
-    el.style.zIndex=i;el.style.opacity=back>2.4?0:1;});
-  const idx=clamp(Math.floor(c+.1),0,IDS.length-1);
+  // การ์ด: หมุนแบบวงล้อ ใบกลางเด่น ซ้าย = ใบก่อน ขวา = ใบถัดไป
+  const c=clamp(prog($('cards'))*1.08-.04)*(IDS.length-1),cw=deck.offsetWidth||300;
+  cardEls.forEach((el,i)=>{const d=i-c,a=Math.abs(d);
+    el.style.transform=`translate3d(${d*cw*(vw<820?.58:.6)}px,${Math.min(a,2)*18}px,${-a*120}px) rotateY(${clamp(-d,-1.6,1.6)*26}deg) scale(${1-Math.min(a,2)*.14})`;
+    el.style.zIndex=100-Math.round(a*10);el.style.opacity=a>2.2?0:a>1.2?1-(a-1.2)*.9:1;el.classList.toggle('side',a>.5);el.dataset.d=d;});
+  const idx=clamp(Math.round(c),0,IDS.length-1);
   if(idx!==lastIdx){lastIdx=idx;$('nowName').textContent=D.cards[idx][0];$('nowWhy').textContent=D.cards[idx][2];dotEls.forEach((d,i)=>d.classList.toggle('on',i===idx));}
 
   const k=prog($('custom'));rows.forEach((r,i)=>r.classList.toggle('in',k*1.4+.12>i/rows.length));
+  const mk=clamp(k*2.2);$('miniL').style.transform=`translateY(-50%) translateX(${(1-mk)*40}px) rotate(${-6-mk*4}deg) scale(${.9+mk*.06})`;$('miniR').style.transform=`translateY(-50%) translateX(${-(1-mk)*40}px) rotate(${6+mk*4}deg) scale(${.9+mk*.06})`;$('miniL').style.opacity=$('miniR').style.opacity=.35+mk*.65;
 
   const p=prog($('points'));$('pts').textContent=Math.round(clamp(p*1.25)*1250).toLocaleString();
   const rx=vw*(vw<820?.40:.34),ry=vh*(vw<820?.36:.34),half=(orbEls[0].offsetWidth||80)/2;
@@ -403,6 +439,19 @@ function frame(){
   const nt=$('note');nt.classList.toggle('in',st===1&&lm<.75);nt.style.transform=`translate(-50%,${st===1?lm*80:0}px) scale(${st===1?1-lm*.6:1})`;
   const lit=st===2?Math.floor(clamp(lm*1.3)*stars.length):0;stars.forEach((s,i)=>s.classList.toggle('lit',i<lit));
 }
+// แตะการ์ดข้าง ๆ หรือปุ่ม ‹ › = หมุนไปใบนั้น
+function goCard(j){j=clamp(j,0,IDS.length-1);const el=$('cards'),r=el.getBoundingClientRect(),span=el.offsetHeight-innerHeight;
+  const p=(j/(IDS.length-1)+.04)/1.08;scrollTo({top:scrollY+r.top+p*span+2,behavior:'smooth'});}
+cardEls.forEach((el,i)=>el.onclick=()=>goCard(i));
+$('prev').onclick=e=>{e.stopPropagation();goCard(lastIdx-1)};$('next').onclick=e=>{e.stopPropagation();goCard(lastIdx+1)};
+// เพลงประกอบ: เช้าสดใส ใจเบา · เบราว์เซอร์ไม่ให้เล่นเองจนกว่าจะแตะหน้าเว็บครั้งแรก
+const bgm=$('bgm'),mb=$('music');bgm.volume=.45;
+let wantMusic=(()=>{try{return localStorage.getItem('19s.music')!=='0'}catch(e){return true}})();
+const mUi=()=>{const on=!bgm.paused;mb.classList.toggle('on',on);$('mIc').textContent=on?'🎵':'🔇';$('mLbl').textContent=on?T[L].mOn:T[L].mOff;};
+const mPlay=()=>bgm.play().then(mUi).catch(mUi);
+mb.onclick=e=>{e.stopPropagation();if(bgm.paused){wantMusic=true;mPlay()}else{wantMusic=false;bgm.pause();mUi()}try{localStorage.setItem('19s.music',wantMusic?'1':'0')}catch(e){}};
+const first=()=>{if(wantMusic&&bgm.paused)mPlay();removeEventListener('pointerdown',first);removeEventListener('keydown',first);};
+addEventListener('pointerdown',first);addEventListener('keydown',first);
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);
 setLang(L);
