@@ -557,7 +557,7 @@ EV.forEach(t=>addEventListener(t,first,true));
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);
 // 🧪 เข้าร่วมทดสอบ: ใส่ลิงก์ Google Group ที่ GROUP (เว้นว่าง = ซ่อนขั้นที่ 1)
-const GROUP='';
+const GROUP='https://groups.google.com/g/19steps-testers';
 const jb=$('joinBox');
 if(GROUP)$('jbGroupA').href=GROUP;else $('jbGroup').style.display='none';
 $('jbLine').href='https://line.me/R/share?text='+encodeURIComponent('19 Steps beta 🌱 '+location.href.split('#')[0]);
