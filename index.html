@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +29,13 @@ img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;background:var(--ink);color:#fbf7ef;text-decoration:none;font-weight:500;font-size:15px;border:1.5px solid var(--gold);transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--line)}
+.stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.store{display:inline-flex;align-items:center;gap:9px;background:#1d2230;color:#fff;border-radius:12px;padding:7px 16px 7px 12px;text-decoration:none;min-width:156px;border:1px solid rgba(255,255,255,.18);transition:transform .2s}
+.store:hover{transform:translateY(-2px)}
+.store span{display:flex;flex-direction:column;text-align:left}
+.store small{font-size:10.5px;opacity:.8;line-height:1.2}
+.store b{font-size:16px;line-height:1.2;font-weight:600}
+.store.soon{opacity:.55;cursor:default}
 .tag{display:inline-block;font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(125,154,114,.14);color:#5f7a55;font-weight:500;margin-bottom:12px}
 .scene{position:relative}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
@@ -81,6 +88,22 @@ img{display:block;max-width:100%}
 .card .add{background:var(--ink);color:#fbf7ef;border-radius:999px;padding:5px 13px;font-family:'Prompt'}
 
 /* 3. ตั้งค่าเองได้อิสระ */
+#work{padding:14vh 0;background:linear-gradient(180deg,var(--peach-bg),var(--cream))}
+#work .list li::before{content:none}
+.goal{text-align:left;padding:18px;display:grid;gap:8px;max-width:440px;width:100%;justify-self:center}
+.goal .gh{display:flex;align-items:center;gap:12px}
+.goal .gh img{width:54px;height:54px;border-radius:14px}
+.goal .gh b{font-size:17px}
+.goal .gh .cnt{margin-left:auto;background:#E0A03F;color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.goal .bar{height:8px;border-radius:4px;background:rgba(43,52,70,.1);overflow:hidden}
+.goal .bar i{display:block;height:8px;width:50%;background:#4E9F72;border-radius:4px;transition:width 1.2s ease}
+.goal .it{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:rgba(43,52,70,.05);font-size:14.5px}
+.goal .it.cur{background:rgba(125,154,114,.18)}
+.goal .it.ok span:nth-child(2){text-decoration:line-through;opacity:.6}
+.goal .it small{margin-left:auto;font-size:12px;color:var(--soft);white-space:nowrap}
+.goal .bt{display:flex;gap:8px;margin-top:4px}
+.goal .bt span{flex:1;text-align:center;padding:10px;border-radius:999px;background:var(--ink);color:#fbf7ef;font-weight:500;font-size:14px}
+.goal .bt span+span{background:none;color:var(--soft);flex:.6}
 #custom{height:280vh;background:linear-gradient(180deg,var(--sage-bg),var(--peach-bg))}
 .editWrap{position:relative;justify-self:center;display:grid;place-items:center}
 .editor{position:relative;z-index:2;width:min(86vw,360px);padding:18px;background:#fffdf8}
@@ -205,6 +228,7 @@ footer a{color:var(--soft);margin:0 8px}
       <h1 data-i="h1"></h1>
       <p data-i="h1p"></p>
       <div class="cta"><a class="btn" href="#end" data-i="start"></a><a class="btn ghost" href="#cards" data-i="seeCards"></a></div>
+      <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.nineteensteps.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.8 0-1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="#34a853"/><path d="M4 2.8 14 12 4 21.2" fill="#4285f4"/><path d="M14 12l3.5-3.2-12.6-6.6z" fill="#34a853"/><path d="M14 12l3.5 3.2-12.6 6.6z" fill="#ea4335"/><path d="M17.5 8.8 21 10.8c.4.3.4.9 0 1.2l-3.5 2.2L14 12z" fill="#fbbc04"/></svg><span><small data-i="gpS"></small><b>Google Play</b></span></a><a class="store soon" href="#end" aria-disabled="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="18.5" r="1" fill="#fff"/></svg><span><small data-i="asS"></small><b>App Store</b></span></a></div>
     </div>
     <img class="bua" src="img/buanoi.webp" alt="Bua Noi">
     <div class="maas" aria-hidden="true"></div>
@@ -249,6 +273,27 @@ footer a{color:var(--soft);margin:0 8px}
       <div class="row"><span class="ic">📅</span><div class="chips"><span class="hot" data-i="eDue"></span><span data-i="eR1"></span><span data-i="eR0"></span></div></div>
       <div class="row mh"><span class="ic">👨‍👩‍👧</span><span data-i="e6"></span><small data-i="e6m"></small></div>
     </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3.5 สติในการทำงาน -->
+<section id="work">
+  <div class="two">
+    <div class="txt reveal">
+      <span class="tag" data-i="wTag"></span>
+      <h2 data-i="wH"></h2>
+      <p data-i="wP"></p>
+      <ul class="list"><li data-i="w1"></li><li data-i="w2"></li><li data-i="w3"></li><li data-i="w4"></li></ul>
+    </div>
+    <div class="goal frame reveal" id="goal">
+      <div class="gh"><img src="img/card-focus.webp" alt=""><div><b data-i="gName"></b><div style="font-size:12.5px;color:var(--soft)" data-i="gSub"></div></div><span class="cnt" id="gCnt">🎯 2/4</span></div>
+      <div class="bar"><i id="gBar"></i></div>
+      <div class="it ok"><span>✅</span><span data-i="g1"></span><small data-i="gDone"></small></div>
+      <div class="it ok"><span>✅</span><span data-i="g2"></span><small data-i="gDone"></small></div>
+      <div class="it cur"><span>▶️</span><span data-i="g3"></span><small data-i="gNow"></small></div>
+      <div class="it"><span>⏭️</span><span data-i="g4"></span><small data-i="gSkip"></small></div>
+      <div class="bt"><span data-i="gOk"></span><span data-i="gLater"></span></div>
     </div>
   </div>
 </section>
@@ -327,20 +372,21 @@ footer a{color:var(--soft);margin:0 8px}
   <img class="logo reveal" src="img/logo.webp" alt="19 Steps logo">
   <h2 class="reveal" data-i="endH"></h2>
   <p class="reveal" data-i="endP"></p>
-  <div class="cta reveal">
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.nineteensteps.app">▶ Google Play</a>
-    <a class="btn ghost" href="#end" data-i="ios"></a>
-  </div>
+  <div class="reveal"><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.nineteensteps.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.8 0-1L4.9 2.2c-.4-.2-.9.1-.9.6z" fill="#34a853"/><path d="M4 2.8 14 12 4 21.2" fill="#4285f4"/><path d="M14 12l3.5-3.2-12.6-6.6z" fill="#34a853"/><path d="M14 12l3.5 3.2-12.6 6.6z" fill="#ea4335"/><path d="M17.5 8.8 21 10.8c.4.3.4.9 0 1.2l-3.5 2.2L14 12z" fill="#fbbc04"/></svg><span><small data-i="gpS"></small><b>Google Play</b></span></a><a class="store soon" href="#end" aria-disabled="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="18.5" r="1" fill="#fff"/></svg><span><small data-i="asS"></small><b>App Store</b></span></a></div></div>
 </section>
 <footer>© 19 Steps · <a href="mailto:19stepsofficial@gmail.com">19stepsofficial@gmail.com</a> · <a href="packs/" data-i="packs"></a></footer>
 
 <button class="music" id="music" aria-label="music"><span class="eq"><i></i><i></i><i></i></span><span id="mIc">🎵</span><span class="lbl" id="mLbl"></span></button>
-<audio id="bgm" src="morning-light.mp3" loop preload="none"></audio>
+<audio id="bgm" src="morning-light.mp3" loop preload="auto" autoplay></audio>
 <script>
 // ข้อความ 2 ภาษา (แก้คำได้ที่นี่)
 const T={
- th:{dl:'ดาวน์โหลดเลย',h1:'ฝึกสติได้<em>ทุกที่</em><br>ทุกเวลา ทุกวัย',h1p:'เลือกหรือตั้งการ์ดชุดสติในแบบของคุณ ฝึกวันละไม่กี่นาที แล้วดูบ้านของคุณค่อย ๆ สวยขึ้นทุกวัน',start:'▶ เริ่มฝึกฟรี',seeCards:'ดูการ์ดชุดสติ',hint:'เลื่อนลงเพื่อเริ่ม ↓',
-  cTag:'🃏 การ์ดชุดสติ',cH:'ชุดสติสำเร็จรูป<br>สำหรับทุกช่วงของวัน',cP:'แปรงฟัน ตื่นนอน เดินทาง ทำงาน กินข้าว ก่อนนอน ทุกการ์ดมีงานวิจัยรองรับ กดเพิ่มแล้วเริ่มได้ทันที',res:'📖 มีงานวิจัยรองรับ',add:'+ เพิ่มชุดนี้',
+ th:{gpS:'ดาวน์โหลดได้ที่',asS:'เร็ว ๆ นี้ที่',
+  wTag:'💼 สติในการทำงาน',wH:'งานสำคัญเสร็จ<br>ใจก็ตั้งมั่นไปพร้อมกัน',wP:'ตั้งการ์ดตามเป้าหมายงานที่สำคัญ เช่น เตรียมประชุม ปิดงานก่อนเที่ยง หรือเคลียร์อีเมล ใส่ทั้งงานที่ต้องทำและช่วงหายใจตั้งสติไว้ในการ์ดเดียว แล้วทำทีละขั้นอย่างมีสติจนครบ',
+  w1:'🎯 เรียงเป้าหมายตามความสำคัญ ทำทีละอย่าง ไม่วอกแวก',w2:'✅ ติ๊ก "ทำแล้ว" หรือ "ข้ามไปก่อน" แล้วแอปจะวนกลับมาเตือนข้อที่ค้าง',w3:'📊 เห็นความคืบหน้าบนการ์ด เช่น 2/4 และมีพลุฉลองเมื่อทำครบ',w4:'⏳ โฟกัสกับน้องมาศ สลับพักหายใจระหว่างงาน ลดความเครียด',
+  gName:'เตรียมประชุมใหญ่',gSub:'📌 ปักหมุด · 📅 พรุ่งนี้ 10:00',g1:'🌬️ หายใจตั้งสติ 2 นาที',g2:'สรุปตัวเลขยอดขาย',g3:'⏳ โฟกัสทำสไลด์ 25 นาที',g4:'ตอบอีเมลลูกค้า',gDone:'ทำแล้ว',gNow:'ตอนนี้',gSkip:'ข้ามไว้',gOk:'✓ ทำแล้ว ไปต่อ',gLater:'ข้ามไปก่อน',
+  dl:'ดาวน์โหลดเลย',h1:'ฝึกสติได้<em>ทุกที่</em><br>ทุกเวลา ทุกวัย',h1p:'เลือกหรือตั้งการ์ดชุดสติในแบบของคุณ ฝึกวันละไม่กี่นาที แล้วดูบ้านของคุณค่อย ๆ สวยขึ้นทุกวัน',start:'▶ เริ่มฝึกฟรี',seeCards:'ดูการ์ดชุดสติ',hint:'เลื่อนลงเพื่อเริ่ม ↓',
+  cTag:'🃏 การ์ดชุดสติ',cH:'ชุดสติสำเร็จรูป<br>สำหรับทุกช่วงของวัน',cP:'แปรงฟัน ตื่นนอน เดินทาง ทำงาน กินข้าว ก่อนนอน สร้างสติได้ทั้งในกิจวัตรประจำวันและระหว่างทำงาน ทุกการ์ดมีงานวิจัยรองรับ กดเพิ่มแล้วเริ่มได้ทันที',res:'📖 มีงานวิจัยรองรับ',add:'+ เพิ่มชุดนี้',
   uTag:'🛠️ ตั้งค่าเองได้ทั้งหมด',uH:'การ์ดชุดสติของคุณ<br>ออกแบบเองได้อิสระ',uP:'ไม่ว่าจะอยากได้ชุดสติแบบไหน ก็ตั้งเองได้ทุกอย่าง เริ่มจากการ์ดแนะนำแล้วปรับต่อ หรือสร้างใหม่ตั้งแต่ต้น',
   u1:'เรียงขั้นตอนได้อิสระ หายใจ เดิน นั่ง โฟกัส ผ่อนคลาย',u2:'กำหนดนาที วัน และเวลาแจ้งเตือนได้หลายเวลา สำหรับทุกช่วงของวัน',u3:'ใส่เพลงประกอบแต่ละขั้น และภารกิจระหว่างทาง',u4:'เลือกรูปปกเอง แล้วแชร์ให้ครอบครัวฝึกด้วยกัน',
   eName:'เช้าของฉัน',eSub:'ตั้งชื่อเองได้ · เลือกรูปปกเอง',e1:'หายใจปลุกพลัง',e1m:'2 นาที',e2:'แปรงฟันอย่างมีสติ',e2m:'⏱ 2 นาที',e3:'เดินรับแสงเช้า',e3m:'10 นาที',e4:'เพลงประกอบ',e4m:'เช้าสดใส ใจเบา',eDays:'จ–ศ',eAdd:'+ เพิ่มเวลา',ePin:'ปักหมุด',eDue:'📅 25 พ.ย. ประชุมใหญ่',eR1:'🔔 ก่อน 1 วัน',eR0:'🔔 ในวันนั้น',mL:'ก่อนประชุมใหญ่',mLd:'📅 25 พ.ย. · พรุ่งนี้',mR:'ก่อนสอบ',mRd:'📅 28 พ.ย. · อีก 4 วัน',u5:'ปักหมุดอีโมจิ ⭐🔥❤️ ตั้งวันสำคัญ แจ้งเตือนก่อน 1–2 วัน และกดค้างลากจัดลำดับการ์ดเองได้',mOn:'เช้าสดใส ใจเบา',mOff:'เปิดเพลง',e6:'แชร์ให้ครอบครัว',e6m:'เห็นว่าใครฝึกแล้ว',
@@ -354,8 +400,12 @@ const T={
   calm:[['ลอยใบไม้<br>ไปกับลำธาร','เขียนเรื่องที่ค้างใจลงบนใบไม้ แล้วปล่อยให้ลอยไปกับสายน้ำ เบาลงทีละเรื่อง'],['ปิ้งย่าง<br>กับครอบครัว','ล้อมวงเตาปิ้งกับคุณตา คุณยาย เมย์ และปั้น เขียนเรื่องหนักใจแล้ววางลงเตา ให้ไฟอุ่น ๆ พามันไป'],['จุดดาว<br>ขอบคุณ','จุดดาวขอบคุณบนท้องฟ้าชุมชน อ่านเรื่องดี ๆ ของคนอื่น ทุกโพสต์ไม่ระบุตัวตน']],
   endH:'เริ่มชุดสติแรกของคุณวันนี้',endP:'ฝึกทุกแบบฟรี เลือกหรือตั้งการ์ดชุดสติเอง สะสมแต้ม แล้วสร้างบ้านที่สงบที่สุดของคุณ',ios:' App Store · เร็ว ๆ นี้',packs:'ชุดเสียง',
   cards:[['แปรงฟันอย่างมีสติ','✅ แปรงฟัน 2′ › 🌬️ หายใจ 1′','เปลี่ยนการแปรงฟันทุกเช้าให้เป็นการฝึกสติ'],['ตื่นเช้าสดใส','🌬️ หายใจ 2′ › 👣 เดิน 5′','หายใจปลุกพลัง แล้วเดินช้า ๆ รับแสงเช้า'],['เดินทางอย่างมีสติ','🎧 ระหว่างวัน 10′','เปลี่ยนเวลาบนรถเป็นเวลาพักใจ'],['เริ่มงานอย่างมีสมาธิ','🌬️ หายใจ 2′ › ⏳ โฟกัส 25′','ตั้งสติแล้วโฟกัสทีละอย่างกับน้องมาศ'],['กินข้าวอย่างมีสติ','🌬️ หายใจ 1′ › ✅ กินช้า ๆ 10′','กินช้า ๆ รับรู้รสชาติและความอิ่ม'],['คลายเครียดกลางวัน','🌬️ หายใจ 5′ › 🧘 นั่ง 5′','หายใจออกยาว 5 นาที ช่วยให้อารมณ์ดีขึ้น'],['เดินอย่างมีสติยามเย็น','👣 เดิน 10′ › 🌬️ หายใจ 3′','ปล่อยเรื่องงานไว้ข้างหลังก่อนเข้าบ้าน'],['ขอบคุณวันนี้','🧘 นั่ง 5′','จุดดาวขอบคุณ 3 ดวงก่อนนอน'],['นอนหลับฝันดี','🌊 ผ่อนคลาย 5′ › 🌬️ หายใจ 4′','เสียงฝนและลมหายใจยาว ช่วยให้หลับง่าย']]},
- en:{dl:'Download',h1:'Mindfulness <em>anywhere</em><br>anytime, any age',h1p:'Pick or build your own mindful set cards. Practice a few minutes a day and watch your home grow more beautiful.',start:'▶ Start free',seeCards:'See the cards',hint:'Scroll to begin ↓',
-  cTag:'🃏 Mindful set cards',cH:'Ready-made sets<br>for every part of your day',cP:'Brushing teeth, waking up, commuting, working, eating, bedtime. Every card is backed by research. Add it and start right away.',res:'📖 Backed by research',add:'+ Add set',
+ en:{gpS:'GET IT ON',asS:'Coming soon on the',
+  wTag:'💼 Mindful at work',wH:'Finish what matters<br>with a steady mind',wP:'Build a card around an important work goal: prepare a meeting, wrap up before lunch, clear your inbox. Put the tasks and short breathing breaks in one card, then move through each step mindfully until it is done.',
+  w1:'🎯 Order goals by priority and do one thing at a time',w2:'✅ Tick "Done" or "Skip for now", and the app brings skipped goals back',w3:'📊 See progress on the card, like 2/4, with confetti when you finish',w4:'⏳ Focus with Maas and take breathing breaks between tasks',
+  gName:'Big meeting prep',gSub:'📌 Pinned · 📅 Tomorrow 10:00',g1:'🌬️ Settle with 2 min breathing',g2:'Summarize sales numbers',g3:'⏳ Focus on slides 25 min',g4:'Reply to client emails',gDone:'Done',gNow:'Now',gSkip:'Skipped',gOk:'✓ Done, next',gLater:'Skip for now',
+  dl:'Download',h1:'Mindfulness <em>anywhere</em><br>anytime, any age',h1p:'Pick or build your own mindful set cards. Practice a few minutes a day and watch your home grow more beautiful.',start:'▶ Start free',seeCards:'See the cards',hint:'Scroll to begin ↓',
+  cTag:'🃏 Mindful set cards',cH:'Ready-made sets<br>for every part of your day',cP:'Brushing teeth, waking up, commuting, working, eating, bedtime. Build mindfulness in daily routines and at work. Every card is backed by research. Add it and start right away.',res:'📖 Backed by research',add:'+ Add set',
   uTag:'🛠️ Fully customizable',uH:'Design your own<br>mindful set, freely',uP:'Whatever kind of set you want, you can build it yourself. Start from a suggested card and tweak it, or create one from scratch.',
   u1:'Arrange steps freely: breathe, walk, sit, focus, relax',u2:'Set minutes, days and multiple reminder times',u3:'Add music to each step and tasks along the way',u4:'Choose your own cover and share with family',
   eName:'My morning',eSub:'Your name · your cover photo',e1:'Energizing breath',e1m:'2 min',e2:'Mindful tooth brushing',e2m:'⏱ 2 min',e3:'Walk in morning light',e3m:'10 min',e4:'Background music',e4m:'Bright Calm Morning',eDays:'Mon–Fri',eAdd:'+ Add time',ePin:'Pin',eDue:'📅 Nov 25 · Big meeting',eR1:'🔔 1 day before',eR0:'🔔 On the day',mL:'Before the big meeting',mLd:'📅 Nov 25 · Tomorrow',mR:'Before the exam',mRd:'📅 Nov 28 · In 4 days',u5:'Pin an emoji ⭐🔥❤️, set a key date with reminders 1–2 days ahead, and hold-and-drag to order your cards',mOn:'Bright Calm Morning',mOff:'Play music',e6:'Share with family',e6m:'See who practiced',
@@ -373,7 +423,7 @@ const T={
 const IDS=['brush','wake','commute','focus','meal','reset','walk','gratitude','sleep'],TIMES=['06:45','07:00','08:00','09:00','12:00','12:30','18:00','21:00','21:30'];
 const $=id=>document.getElementById(id),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
-let L=(()=>{try{return localStorage.getItem('19s.lang')}catch(e){return null}})()||((navigator.language||'').startsWith('th')?'th':'en');
+let L=(()=>{try{return localStorage.getItem('19s.lang')}catch(e){return null}})()||'en'; // ค่าเริ่มต้น = อังกฤษ (เลือกไทยแล้วจะจำไว้)
 
 const deck=$('deck'),dots=$('dots');
 IDS.forEach((id,i)=>{const c=document.createElement('div');c.className='card';
@@ -450,12 +500,17 @@ let wantMusic=(()=>{try{return localStorage.getItem('19s.music')!=='0'}catch(e){
 const mUi=()=>{const on=!bgm.paused;mb.classList.toggle('on',on);$('mIc').textContent=on?'🎵':'🔇';$('mLbl').textContent=on?T[L].mOn:T[L].mOff;};
 const mPlay=()=>bgm.play().then(mUi).catch(mUi);
 mb.onclick=e=>{e.stopPropagation();if(bgm.paused){wantMusic=true;mPlay()}else{wantMusic=false;bgm.pause();mUi()}try{localStorage.setItem('19s.music',wantMusic?'1':'0')}catch(e){}};
-const first=()=>{if(wantMusic&&bgm.paused)mPlay();removeEventListener('pointerdown',first);removeEventListener('keydown',first);};
-addEventListener('pointerdown',first);addEventListener('keydown',first);
+// เปิดเว็บแล้วเล่นเพลงทันที · ถ้าเบราว์เซอร์บล็อกเสียงอัตโนมัติ จะเริ่มเล่นเมื่อแตะ/คลิก/กดปุ่มครั้งแรก
+const EV=['pointerdown','touchend','click','keydown'];
+const first=()=>{if(wantMusic&&bgm.paused)mPlay();EV.forEach(t=>removeEventListener(t,first,true));};
+if(wantMusic)mPlay();else bgm.pause();
+EV.forEach(t=>addEventListener(t,first,true));
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);
 setLang(L);
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+const gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>{$('gBar').style.width='75%';$('gCnt').textContent='🎯 3/4';const n=document.querySelector('#goal .it.cur');n.classList.replace('cur','ok');n.firstElementChild.textContent='✅';n.lastElementChild.dataset.i='gDone';n.lastElementChild.textContent=T[L].gDone;const k=document.querySelector('#goal .it:not(.ok)');k.classList.add('cur');k.firstElementChild.textContent='▶️';k.lastElementChild.dataset.i='gNow';k.lastElementChild.textContent=T[L].gNow;},1600);gio.disconnect()}}),{threshold:.5});
+gio.observe($('goal'));
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=i*.12+'s';io.observe(el)});
 </script>
 </body>
